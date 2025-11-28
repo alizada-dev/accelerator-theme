@@ -1,0 +1,149 @@
+
+<div class="page-width" id="ProductGridContainer"> 
+
+  <div class="flex justify-between items-center">
+    <div class="active-filters flex space-x-2">
+      <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}"
+          class="active-filters__clear flex items-center bg-gray-500 text-white rounded-full px-3 py-1 text-xs">
+          Clear all filters
+      </a>
+    
+      {%- for filter in collection.filters -%}
+      {%- if filter.type == "price_range" -%}
+      {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+        <a class="active-filters__remove-filters flex items-center bg-gray-300 text-black rounded-full px-3 text-xs text-center" href="{{ filter.url_to_remove }}">
+          {%- assign min_value = filter.min_value.value | default: 0 -%}
+          {%- assign max_value = filter.max_value.value | default: filter.range_max -%}
+          {{ min_value | money }} - {{ max_value | money }}
+          <span>
+            {%- render 'icon-close', class: 'w-4 ml-2' -%}
+          </span>
+        </a>
+      {%- endif -%}
+      {%- else -%}
+      {%- for filter_value in filter.active_values -%}
+        <a class="flex items-center bg-gray-300 text-black rounded-full px-3 text-xs text-center" href="{{ filter_value.url_to_remove }}">
+          {{ filter.label }}: {{ filter_value.label }}
+          <span>
+            {%- render 'icon-close', class: 'w-4 ml-2' -%}
+          </span>
+        </a>
+      {%- endfor -%}
+      {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+    <div class="collection__sort flex justify-end"
+      x-data="{
+        loading: false,
+        sort: '{{ sort_by }}',
+        sortCollection(){
+          this.loading = true;
+          fetch('/collections/{{ collection.handle }}?sort_by=' + this.sort)
+            .then(response => response.text())
+            .then(data => {
+              let html_div = document.createElement('div');
+              html_div.innerHTML = data;
+  
+              let html_dom = html_div.querySelector('#ProductGridContainer').innerHTML;
+              document.querySelector('#ProductGridContainer').innerHTML = html_dom;
+              // update url without refreshing the page 
+              history.replaceState(null, null, '?sort_by=' + this.sort);
+            })
+            .catch(error => console.error('Error:', error))
+            .finally(() => this.loading = false);
+        }
+      }"
+    >
+  
+    {%- render 'loader' -%}
+  
+      <select id="sort-by" x-model="sort" @change="sortCollection()" class="py-3 px-4 mb-4 border border-black">
+        {% for option in collection.sort_options %}
+        <option value="{{ option.value }}" {% if option.value==sort_by %}selected="selected" {% endif %}>
+          {{ option.name }}
+        </option>
+        {% endfor %}
+      </select>
+  </div>
+
+
+  </div>
+
+  <div class="flex">
+    <div class="w-1/4">
+        {%- render 'filters', results: collection -%}
+    </div>
+    <div class="w-3/4">
+      {%- paginate collection.products by section.settings.product_per_page -%}
+        <div class="container">
+          {%- if collection.products.size == 0 -%}
+            {{ 'products.facets.use_fewer_filters_html' | t: link: collection.url }}
+          {%- endif -%}
+      
+          <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2" role="list">
+            {%- for product in collection.products -%}
+              <li>
+                {% render 'product-card',
+                  card_product: product,
+                  show_secondary_image: section.settings.show_secondary_image,
+                  show_vendor: section.settings.show_vendor %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+        {% if paginate.pages > 1 %}
+          {% render 'pagination', paginate: paginate %}
+        {% endif %}
+      {%- endpaginate -%}
+  
+    </div>
+  </div>
+
+</div>
+
+
+{% schema %}
+  {
+    "name": "main_collection_grid",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "range",
+        "id": "product_per_page",
+        "min": 8,
+        "max": 24,
+        "step": 4,
+        "default": 8,
+        "label": "Product per page"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_secondary_image",
+        "default": true,
+        "label": "Show secondary image"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_sorting",
+        "default": true,
+        "label": "Enable sorting"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_vendor",
+        "default": false,
+        "label": "Show vendor"
+      }
+    ],
+    "presets": [
+      {
+        "name": "main_collection_grid",
+        "settings": {
+        }
+      }
+    ]
+  }
+{% endschema %}

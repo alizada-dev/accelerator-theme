@@ -1,0 +1,56 @@
+<div class="grid page-width">
+  {% unless collection.image == blank %}
+    <div>
+      <div class="media">
+        {{ collection.image | image_url: width: 900 | image_tag: loading: 'lazy' }}
+      </div>
+    </div>
+  {% endunless %}
+  <div class="py-8 {{ section.settings.text-align }}">
+    <h1 class="text-lg md:text-3xl font-semibold mb-4">{{ collection.title | escape }}</h1>
+    <div class="text-xs md:text-sm">{{ collection.description }}</div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "main_collection_banner",
+    "tag": "section",
+    "class": "section-main-collection-banner",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Layout design"
+      },
+      {
+        "type": "select",
+        "id": "text-align",
+        "label": "Alignment",
+        "default": "text-left",
+        "options": [
+          {
+            "value": "text-left",
+            "label": "Left"
+          },
+          {
+            "value": "text-center",
+            "label": "Center"
+          },
+          {
+            "value": "text-right",
+            "label": "Right"
+          }
+        ]
+      }
+      
+    ],
+    "presets": [
+      {
+        "name": "main_collection_banner",
+        "settings": {
+        }
+      }
+    ]
+  }
+{% endschema %}

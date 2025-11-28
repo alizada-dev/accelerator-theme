@@ -1,0 +1,234 @@
+
+
+<div class="border-b border-b-gray-300 relative">
+  <header class="header items-center page-width" style="height: {{ section.settings.header_height }}rem">
+    <div class="header__logo mx-auto my-1 md:mr-auto md:ml-0">
+      {%- if section.settings.logo != blank -%}
+        <a
+          href="{{ routes.root_url }}"
+          class="header__logo"
+          style="max-width: {{ section.settings.logo_width }}px;">
+          {{ section.settings.logo | image_url: width: section.settings.logo_width | image_tag: loading: 'lazy' }}
+        </a>
+      {%- else -%}
+        <a href="{{ routes.root_url }}" class="header__logo-title">
+          {{ shop.name }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <nav class="header__menu flex md:{{ section.settings.menu_position }}" x-data>
+      <button class="md:hidden cursor-pointer" type="button" @click="$dispatch('toggle-menu')">
+        {%- render 'icon-menu' -%}
+      </button>
+
+      <ul class="header__menu-nav hidden md:flex md:items-center md:space-x-8">
+        {% for link in section.settings.menu.links %}
+          {%- if link.links != blank -%}
+            <li class="group">
+              <a href="{{ link.url }}" class="py-4 uppercase flex gap-1 items-center">
+                <span>
+                  {{ link.title }}
+                </span>
+                <span class="flex items-center">
+                  {%- render 'icon-caret' -%}
+                </span>
+              </a>
+              <div class="absolute left-0 top-full w-full bg-white hidden text-gray-800 group-hover:block shadow-lg z-50">
+                <ul class="nav__item-submenu max-w-7xl mx-auto px-8 pb-6 pt-2 grid grid-cols-5 gap-6">
+                  {% for childlink in link.links %}
+                  <li>
+                    {%- if childlink.links == blank -%}
+                      <a class="block py-2 text-lg {% if childlink.current %} active{% endif %}"
+                        href="{{ childlink.url }}">
+                        {{ childlink.title | escape}}
+                      </a>
+                      {%- else -%}
+                        <ul class="submenu">
+                          <a href="{{ childlink.url }}" class="block py-2 text-lg">
+                            {{ childlink.title }}
+                          </a>
+                          {%- for grandchildlink in childlink.links -%}
+                          <li>
+                            <a class="text-sm" href="{{ grandchildlink.url }}" class="menu-item{% if grandchildlink.current %} active{% endif %}" {% if
+                              childlink.current %} aria-current="page" {% endif %}>
+                              {{ grandchildlink.title | escape }}
+                            </a>
+                          </li>
+                          {%- endfor -%}
+                        </ul>
+                    {%- endif -%}
+                  </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </li>
+          {%- else -%}
+            <li class="px-3">
+              <a class="nav__item py-8 uppercase {% if link.current %} active{% endif %}" href="{{ link.url }}">
+                {{ link.title | escape }}
+              </a>
+            </li>
+          {%- endif -%}
+        {% endfor %}
+      </ul> 
+    </nav>
+
+    <div class="header__icons flex justify-end items-center space-x-4"
+      x-data="{ cart_count: {{ cart.item_count }} }"
+      @cart-count-updated.window="cart_count = $event.detail"
+      >
+
+      <button
+        @click="$dispatch('open-modal')"
+         type="button"
+         title="Search button"
+         class="relative cursor-pointer">
+          {%- render 'icon-search', class: 'w-6' -%}
+      </button>
+
+      {%- if shop.customer_accounts_enabled -%}
+        <div class="relative account-menu-wrapper z-10">
+          <a
+            href="{{ routes.account_url }}"
+            class="header__icon block text-center"
+            title="account link">
+            {% render 'icon-account', class: 'w-6 mx-auto' %}
+            <span class="sr-only">
+              {%- liquid
+                if customer
+                  echo 'customer.account_fallback' | t
+                else
+                  echo 'customer.account_fallback' | t
+                endif
+              -%}
+            </span>
+          </a>
+        </div>
+      {%- endif -%}
+
+      <button
+        @click="$dispatch('toggle-cart')"
+        type="button"
+        title="Cart button"
+        class="header__icon text-center relative cursor-pointer">
+        {% render 'icon-cart', class: 'w-6' %}
+        <span class="sr-only">{{ 'templates.cart.cart' | t }}</span>
+        <span x-text="cart_count" class="cart__count text-xs min-w-[16px] min-h-[16px] absolute grid place-content-center rounded-full -top-3 -right-1 text-white bg-black">
+          {{ cart.item_count }}
+        </span>
+      </button>
+    </div>
+  </header>
+
+  {%- render 'mobile-menu' -%}
+  {%- render 'fida-search' -%}
+
+</div>
+
+<script type="application/ld+json">
+  {
+      "@context": "http://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      {% if section.settings.logo %}
+      "logo": {{ section.settings.logo | image_url: width: 500 | prepend: "https:" | json }},
+      {% endif %}
+      "sameAs": [
+        {{ settings.social_twitter_link | json }},
+        {{ settings.social_facebook_link | json }},
+        {{ settings.social_pinterest_link | json }},
+        {{ settings.social_instagram_link | json }},
+        {{ settings.social_tiktok_link | json }},
+        {{ settings.social_tumblr_link | json }},
+        {{ settings.social_snapchat_link | json }},
+        {{ settings.social_youtube_link | json }},
+        {{ settings.social_vimeo_link | json }}
+      ],
+      "url": {{ request.origin | append: page.url | json }}
+    }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Header",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 250,
+        "step": 10,
+        "default": 100,
+        "label": "Logo width"
+      },
+      {
+        "type": "header",
+        "content": "Appearance"
+      },
+      {
+        "type": "range",
+        "id": "header_height",
+        "label": "Height",
+        "unit": "rem",
+        "min": 3,
+        "max": 6,
+        "step": 0.5,
+        "default": 4
+      },
+ 
+      {
+        "type": "header",
+        "content": "Menu"
+      },
+
+      {
+        "type": "link_list",
+        "id": "menu",
+        "default": "main-menu",
+        "label": "Menu"
+      }, {
+        "type": "select",
+        "id": "menu_position",
+        "label": "Position",
+        "options": [
+          {
+            "value": "justify-start",
+            "label": "Left"
+          }, {
+            "value": "justify-center",
+            "label": "Center"
+          }, {
+            "value": "justify-end",
+            "label": "Right"
+          }
+        ],
+        "default": "justify-start"
+      }
+
+    ]
+  }
+{% endschema %}

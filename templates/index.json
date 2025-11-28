@@ -1,0 +1,102 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "example": {
+      "type": "example",
+      "settings": {
+        "background_image": "shopify://shop_images/mlouye-brick-macaron.webp",
+        "title": "New Arrivals",
+        "font_size": "text-5xl",
+        "font_weight": "font-semibold",
+        "button_label": "Shop now!",
+        "button_link": ""
+      }
+    },
+    "native-product-slider": {
+      "type": "native-product-slider",
+      "settings": {
+        "full_width": false,
+        "padding_top": 26,
+        "title": "Featured collection",
+        "align_text": "text-center",
+        "fonts_size": 24,
+        "font_weight": "font-semibold",
+        "collection": "frontpage",
+        "products_to_show": 8,
+        "button": "",
+        "button_link": "",
+        "grid_desktop": "lg:grid-cols-5",
+        "grid_tablet": "md:grid-cols-3",
+        "grid_mobile": "grid-cols-2",
+        "slider": true,
+        "items_per_row": "lg:w-1/4",
+        "items_per_row_tablet": "md:w-1/2",
+        "items_per_row_mobile": "w-full",
+        "show_secondary_image": true
+      }
+    },
+    "image-with-text": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Image with text",
+            "font_size": "text-5xl",
+            "font_weight": "font-semibold"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pair text with an image to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Button label",
+            "button_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/smiling-woman-poses_925x_8bb89c15-dcc5-41ac-9e81-ab2039d0595e.jpg",
+        "padding_top": 2,
+        "padding_bottom": 2,
+        "margin_top": 2,
+        "margin_bottom": 2,
+        "background_color": "#e4e1e1",
+        "align_items": "items-center text-center",
+        "justify_content": "justify-center"
+      }
+    },
+    "email-signup": {
+      "type": "email-signup",
+      "settings": {
+        "heading": "Subscribe to our Emails",
+        "padding_top": 2,
+        "padding_bottom": 2
+      }
+    }
+  },
+  "order": [
+    "example",
+    "native-product-slider",
+    "image-with-text",
+    "email-signup"
+  ]
+}

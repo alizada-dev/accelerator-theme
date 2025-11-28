@@ -1,0 +1,142 @@
+<div class="page-width text-center" style="padding-top: {{ section.settings.padding_top }}rem;">
+  <h2 class="my-4 text-4xl font-bold">{{ section.settings.heading | escape }}</h2>
+  <p class="text-sm md:w-1/3 mx-auto">
+    {{ section.settings.description }}
+  </p>
+
+  {%- form 'contact', id: 'ContactForm', class: 'grid grid-row items-center md:w-1/2 mx-auto my-6' -%}
+    {% comment %}
+      Check if the form submitted successfully
+      If not it could only have come from the email field which is the only required field
+    {% endcomment %}
+    {%- if form.posted_successfully? -%}
+      <p class="message-success">{{ 'templates.contact.form.post_success' | t }}</p>
+    {%- elsif form.errors -%}
+      <p class="message-error">
+        {{ 'templates.contact.form.error_heading' | t }}
+        <a href="#ContactForm-email">
+          {{ form.errors.translated_fields.email | capitalize }}
+          {{ form.errors.messages.email }}
+        </a>
+      </p>
+    {%- endif -%}
+
+    {% comment %}
+      Name field
+      The inputs need to have an attribute of name="contact[information_id]", where information_id briefly
+      identifies the information that you're collecting. These titles appear in contact notifications, and
+      must be unique within the form. The emails sent to the buyer related to contact us form submissions
+      uses the name string for the label in the email and thus needs to be translated.
+    {% endcomment %}
+    {% comment %} <label for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label> {% endcomment %}
+    <input
+      autocomplete="name"
+      type="text"
+      id="ContactForm-name"
+      placeholder="Name"
+      class="border border-gray-300 p-3.5 my-2 rounded-sm"
+      name="contact[{{ 'templates.contact.form.name' | t }}]"
+      value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+    >
+
+    {% comment %}
+      Email field, which is required
+      Aria is used for accessibility
+    {% endcomment %}
+    <input
+      autocomplete="email"
+      type="email"
+      id="ContactForm-email"
+      placeholder="Email*"
+      class="border border-gray-300 p-3.5 my-2 rounded-sm"
+      name="contact[email]"
+      spellcheck="false"
+      autocapitalize="off"
+      aria-required="true"
+      value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+      {% if form.errors contains 'email' %}
+        aria-invalid="true"
+        aria-describedby="ContactForm-email-error"
+      {% endif %}
+    >
+    {% comment %} Print email errors {% endcomment %}
+    {%- if form.errors contains 'email' -%}
+      <small id="ContactForm-email-error">
+        <span class="sr-only">{{ 'accessibility.error' | t }}</span>
+        <span class="message-error">
+          {{- form.errors.translated_fields.email | capitalize }}
+          {{ form.errors.messages.email -}}
+        </span>
+      </small>
+    {%- endif -%}
+
+    {% comment %} Phone field {% endcomment %}
+    <input
+      type="tel"
+      id="ContactForm-phone"
+      autocomplete="tel"
+      placeholder="Phone"
+      class="border border-gray-300 p-3.5 my-2 rounded-sm"
+      name="contact[{{ 'templates.contact.form.phone' | t }}]"
+      pattern="[0-9\-]*"
+      value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+    >
+
+    {% comment %} Comment field {% endcomment %}
+    <textarea
+      id="ContactForm-body"
+      placeholder="Comment"
+      class="border border-gray-300 p-3.5 my-2 rounded-sm"
+      name="contact[{{ 'templates.contact.form.comment' | t }}]"
+    >
+      {{- form.body -}}
+    </textarea>
+
+    <div>
+      <button class="bg-black text-white px-4 py-3 rounded-md mt-4 cursor-pointer hover:bg-gray-800">
+        {{ 'templates.contact.form.submit' | t }}
+      </button>
+    </div>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.contact-form.content"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 1,
+      "unit": "rem",
+      "min": 0,
+      "max": 6,
+      "step": 0.5
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Contact form",
+      "label": "t:sections.contact-form.heading"
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "default": "Have a question, comment, or concern? Let us know and we will get in touch with you as soon as possible.",
+      "label": "t:sections.contact-form.description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

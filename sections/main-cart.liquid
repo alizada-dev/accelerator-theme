@@ -1,0 +1,32 @@
+<div class="page-width"
+  x-data="{
+    loading: false,
+    updateCart() {
+
+      // send fetch request to update cart
+      fetch('/?view=cart-page')
+        .then(response => response.text())
+        .then(cartData => {
+          $refs.cart_content.innerHTML = cartData;
+          return fetch('/cart.js')
+        })
+        .then(res => res.json())
+        .then(cart => {
+        $dispatch('cart-count-updated', cart.item_count)
+        })
+        .catch(() => console.error('Cart update failed'))
+        .finally(() => {
+        this.loading = false;
+        })
+    }
+  }"
+  @cart-updated.window="updateCart;"
+>
+
+  {%- render 'loader' -%}
+
+  <div x-ref="cart_content">
+    {%- render 'cart-page-form' -%}
+  </div>
+
+</div>

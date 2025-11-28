@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header Group",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement-bar-0": {
+          "type": "announcement",
+          "settings": {
+            "text": "Welcome to our store",
+            "products_url": "",
+            "font_size": "text-sm",
+            "font_weight": "font-normal",
+            "letter_spacing": "tracking-normal",
+            "case": "normal-case",
+            "padding_top": 2,
+            "padding_bottom": 2
+          }
+        }
+      },
+      "block_order": [
+        "announcement-bar-0"
+      ],
+      "settings": {
+        "text_align": "text-center",
+        "border_width": 1,
+        "bg_color": "bg-white"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo": "shopify://shop_images/shopify_monotone_black.svg",
+        "logo_width": 100,
+        "header_height": 4,
+        "menu": "main-menu",
+        "menu_position": "justify-start"
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header"
+  ]
+}

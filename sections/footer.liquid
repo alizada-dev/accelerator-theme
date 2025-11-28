@@ -1,0 +1,343 @@
+<footer class="footer mt-8 bg-neutral-200">
+
+      <div x-data="scrollToTop()" @scroll.window="checkScrollPosition()">
+        <button aria-label="Scroll to top" @click="scrollToTop" x-show="showButton"
+          x-transition:enter="transition ease-out duration-300"
+          x-transition:enter-start="opacity-0 transform translate-y-2"
+          x-transition:enter-end="opacity-100 transform translate-y-0"
+          x-transition:leave="transition ease-in duration-300"
+          x-transition:leave-start="opacity-100 transform translate-y-0"
+          x-transition:leave-end="opacity-0 transform translate-y-2"
+          class="fixed bottom-20 flex items-center cursor-pointer justify-center z-[1000] right-5 bg-gray-900 text-white p-2 rounded-full hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-400">
+      
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="icon icon-chevron-left rotate-90">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+      </div>
+      
+      <script>
+        function scrollToTop() {
+          return {
+            showButton: false,
+            checkScrollPosition() {
+              this.showButton = (window.pageYOffset > 800);
+            },
+            scrollToTop() {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }
+        }
+      </script>
+
+  <div
+    class="footer__content-top py-4 {% if section.settings.divider_line == true %} border border-t-gray-300 {% endif %}">
+    {%- if section.settings.show_image -%}
+      <div class="footer__image flex justify-center items-center">
+        {%- if section.settings['footer-image'] != blank -%}
+          <div style="max-width: {{ section.settings.image-width }}px;">
+            {{
+              section.settings['footer-image']
+              | image_url: width: section.settings['image-width']
+              | image_tag: loading: 'lazy'
+            }}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="footer__blocks-wrapper p-8 grid grid-cols-1 md:grid-cols-5 gap-4">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }} class="{% if forloop.first %} col-span-2 {% endif %}">
+            {%- if block.settings.heading != blank -%}
+              <h3 class="uppercase font-medium mb-2 text-base">{{- block.settings.heading | escape -}}</h3>
+            {%- endif -%}
+
+            {%- case block.type -%}
+              {%- when 'subscribe' -%}
+                <div>
+
+                  <div>
+                    <p>{{ block.settings.subtext }}</p>
+                    {%- form 'customer', class: 'flex flex-col gap-4 my-6' -%}
+                      <input
+                        id="NewsletterEmail--{{ section.id }}"
+                        class="border border-gray-900 p-3.5 mb-2 w-full bg-white"
+                        placeholder="Email"
+                        type="email"
+                        name="contact[email]"
+                        value="{{ form.email }}"
+                        aria-required="true"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        autocomplete="email"
+                        {% if form.errors %}
+                          autofocus aria-invalid="true" aria-describedby="NewsletterError--{{ section.id }}"
+                        {% elsif form.posted_successfully? %}
+                          aria-describedby="NewsletterSuccess--{{ section.id }}"
+                        {% endif %}
+                      >
+
+                      {% comment %} validation handled by Shopify’s server-side Liquid {% endcomment %}
+                      {%- if form.errors -%}
+                        <small id="NewsletterError--{{ section.id }}" class="message-error">
+                          {{- form.errors.translated_fields.email | capitalize }}
+                          {{ form.errors.messages.email -}}
+                        </small>
+                      {%- elsif form.posted_successfully? -%}
+                        <small id="NewsletterSuccess--{{ section.id }}" class="message-success" tabindex="-1" autofocus>
+                          {{- 'general.newsletter.success' | t -}}
+                        </small>
+                      {%- endif -%}
+
+                      <input type="hidden" name="contact[tags]" value="newsletter">
+                      <button
+                        class="bg-black w-full text-white p-3.5 uppercase cursor-pointer hover:bg-gray-800"
+                        type="submit"
+                      >
+                        {{ 'general.newsletter.subscribe' | t }}
+                      </button>
+                    {%- endform -%}
+                  </div>
+
+                </div>
+
+              {%- when 'social_links' -%}
+                {%- if block.settings.show_icons -%}
+                    <ul>
+                      {% for collection in collections %}
+                        <li>
+                          <a href="{{ collection.url }}">{{ collection.title }}</a>
+                        </li>
+                      {% endfor %}
+                    </ul>  
+                {%- endif -%}
+
+              {%- when 'text' -%}
+                <div class="text-sm">
+                  {{ block.settings.subtext }}
+                </div>
+
+              {%- when 'link_list' -%}
+                {%- if block.settings.menu != blank and block.settings.heading != blank -%}
+                  <ul>
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          {% if link.url contains '#' %}
+                            title="Link"
+                          {%- endif -%}
+                          class="link {% if link.active %} active{% endif %}"
+                        >
+                          {{ link.title }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    <div class="grid grid-cols-1 md:grid-cols-5">
+
+    </div>
+  </div>
+
+{% comment %}
+{%- if block.settings.image != blank -%}
+{%- assign image_size = block.settings.image_width -%}
+<img
+  srcset="{{ block.settings.image | image_url: width: image_size }}, {{ block.settings.image | image_url: width: image_size, scale: 2 }} 2x"
+  src="{{ block.settings.image | image_url: width: 400 }}" loading="lazy" width="{{ block.settings.image.width }}"
+  height="{{ block.settings.image.height }}" style="max-width: min(100%, {{ block.settings.image_width }}px);">
+{%- endif -%}
+{% endcomment %}
+
+  <div class="footer__content-bottom pb-6 pt-4 border-t">
+    <div class="page-width">
+      <div class="footer__column footer__column--info flex items-center justify-center flex-wrap">
+        <div class="footer__copyright">
+          <small class="copyright__content flex items-center gap-1">
+            &copy; {{ 'now' | date: '%Y' | append: ',' }}
+            {% if section.settings.copyright_text != blank %}
+              {{ section.settings.copyright_text }}
+            {% else %}
+              {{ shop.name | link_to: routes.root_url }}
+            {% endif %}
+          </small>
+        </div>
+
+        {%- if section.settings.payment_enable -%}
+          <div class="footer__payment mt-2">
+            <span class="sr-only">{{ 'sections.footer.payment' | t }}</span>
+            <ul class="list flex gap-3" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li class="list-payment__item bg-blue-500">
+                  {{ type | payment_type_svg_tag: class: 'icon' }}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "divider_line",
+      "label": "Divider",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Image/ logo"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": true,
+      "label": "Show image"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer-image",
+      "label": "Footer image"
+    },
+    {
+      "type": "range",
+      "id": "image-width",
+      "min": 200,
+      "max": 600,
+      "step": 25,
+      "default": 300,
+      "label": "Image width"
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "richtext",
+      "id": "copyright_text",
+      "label": "Copyright text"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.footer.settings.header__7.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "payment_enable",
+      "default": true,
+      "label": "t:sections.footer.settings.payment_enable.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "subscribe",
+      "name": "subscribe",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Let's connect!",
+          "label": "t:sections.footer.blocks.subscribe.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "<p>Stay up-to-date with new products and promotions when you sign up for our emails.</p>",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    },
+    {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "About us",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label",
+          "info": "t:sections.footer.blocks.link_list.settings.heading.info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "default": "footer",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "info": "t:sections.footer.blocks.link_list.settings.menu.info"
+        }
+      ]
+    },
+    {
+      "type": "social_links",
+      "name": "Social links",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Heading",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_icons",
+          "label": "Show icons",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.blocks.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Heading",
+          "label": "t:sections.footer.blocks.text.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "subtext",
+          "default": "<p>Share store details, promotions, or brand content with your customers.</p>",
+          "label": "t:sections.footer.blocks.text.settings.subtext.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer",
+      "blocks": [
+        {
+          "type": "subscribe"
+        },
+        {
+          "type": "link_list"
+        },
+        {
+          "type": "social_links"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

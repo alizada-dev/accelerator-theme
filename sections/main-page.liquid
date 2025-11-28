@@ -1,0 +1,190 @@
+{% comment %} Just a simple page section. I can add any content in it. {% endcomment %}
+<div class="page-width">
+  <h1>{{ page.title | escape }}</h1>
+  <div>{{ page.content }}</div>
+
+  <h2 class="{{ section.settings.alignment }} {{ section.settings.font-weight }}"
+    style="font-size: {{ section.settings.size }}px; padding-top: {{ section.settings.padding-top }}px; padding-bottom: {{ section.settings.padding-bottom }}">
+    {{ section.settings.header }}
+  </h2>
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'slide' -%}
+        {%- if block.settings.image != blank -%}
+          <div {{ block.shopify_attributes }}>
+            {{ block.settings.image | image_url: width: 1200 | image_tag }}
+          </div>
+        {%- endif -%}
+
+        {%- when 'button' -%}
+          {%- unless block.settings.button-label == blank -%}
+            <div class="{{ block.settings.button-alignment }}">
+              <a 
+                class="bg-black text-white px-4 py-3 inline-block my-4 rounded-md cursor-pointer"
+                {% if block.settings.button-link == blank %}
+                role="link" aria-disabled="true"
+                {% else %}
+                href="{{ block.settings.button-link }}"
+                {% endif %}
+                {{ block.shopify_attributes }}>
+                {{ block.settings.button-label }}
+              </a>
+            </div>
+
+          {%- endunless -%}
+      {%- endcase -%}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "range",
+      "id": "padding-top",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 32
+    },
+    {
+      "type": "text",
+      "id": "header",
+      "label": "header",
+      "default": "Recommended products"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "text-left",
+          "label": "Left"
+        },
+        {
+          "value": "text-center",
+          "label": "Center"
+        },
+        {
+          "value": "text-right",
+          "label": "Right"
+        }
+        
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "range",
+      "id": "size",
+      "min": 16,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "label": "Size",
+      "default": 32
+    },
+    {
+      "type": "select",
+      "id": "font-weight",
+      "label": "Weigt",
+      "options": [
+        {
+          "value": "font-normal",
+          "label": "Normal"
+        },
+        {
+          "value": "font-semibold",
+          "label": "Semibold"
+        },
+        {
+          "value": "font-bold",
+          "label": "Bold"
+        }
+        
+      ],
+      "default": "font-semibold"
+    }
+  ],
+  "blocks": [
+    {
+      "name": "Slide",
+      "type": "slide",
+      "settings": [
+         {
+           "type": "image_picker",
+           "id": "image",
+           "label": "image"
+         }
+      ]
+    },
+    {
+      "name": "Button",
+      "type": "button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button-label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "button-link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "button-alignment",
+          "label": "Alignment",
+          "options": [
+            {
+              "value": "text-left",
+              "label": "Left"
+            },
+            {
+              "value": "text-center",
+              "label": "Center"
+            },
+            {
+              "value": "text-right",
+              "label": "Right"
+            }
+          ],
+          "default": "text-center"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.main-page.name",
+      "settings": {},
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+<div
+    x-data="{ isOpen: false }"
+    x-show="isOpen"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-300"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    @open-modal.window="isOpen = true"
+    class="search-box__overlay fixed inset-0 bg-black/50 flex items-center justify-center z-30">
+
+    <div @click.away="isOpen = false"
+        style="max-height: 80vh;"
+        class="modal-container bg-white py-6 rounded-md shadow-lg w-1/2 h-4/5 max-w-4xl md:p-2 text-center overflow-hidden">
+
+        <div class="search__box p-3">
+            
+        
+
+            <div class="container">            
+                <predictive-search>
+                    <form action="{{ routes.search_url }}" method="get" role="search">
+                        <div class="flex items-center border rounded-md overflow-hidden shadow-sm">
+                            <label for="Search" class="px-3 text-gray-500">
+                                {%- render 'icon-search', class: 'w-6 h-6' -%}
+                            </label>
+                            <input id="Search" type="search" name="q" value="{{ search.terms | escape }}" role="combobox"
+                                aria-expanded="false" aria-owns="predictive-search-results" aria-controls="predictive-search-results"
+                                aria-haspopup="listbox" aria-autocomplete="list" placeholder="Search" class="w-full py-3 px-4 text-sm focus:outline-none">
+                        </div>
+                        <input name="options[prefix]" type="hidden" value="last">
+            
+                        <div id="predictive-search" tabindex="-1"></div>
+                    </form>
+                </predictive-search>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>

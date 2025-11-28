@@ -1,0 +1,121 @@
+{% comment %} {%- if section.settings.background_image != blank -%}
+{%- endif -%} {% endcomment %}
+
+{% comment %} <div class="page-width hidden">
+    <p>
+      The Accelerator theme is a lightweight, flexible foundation on top of which Shopify themes can be built. It
+      represents a HTML-first, JavaScript-only-as-needed approach to theme development with performance, flexibility, and
+      <a href="https://www.shopify.com/partners/blog/shopify-online-store">Online Store 2.0 features</a> built-in and acts
+      as a starting point to accelerate the development of Shopify themes.
+    </p>
+</div> {% endcomment %}
+
+
+<div
+  class="relative z-20 bg-cover bg-center h-96"
+  style="background-image: url({{ section.settings.background_image |  image_url }})">
+
+  <div class="absolute inset-0" style="background-color: rgba(0, 0, 0, 0.5);"></div>
+
+  <div class="hero-content__wrapper relative z-10 flex flex-col items-center justify-center h-full text-white text-center">
+    <h1 class="mb-4 {{ section.settings.font_size }} {{ section.settings.font_weight }}">
+      {{ section.settings.title }}
+    </h1>
+  
+    {%- if section.settings.button_label != blank -%}
+      <a href="{{ section.settings.button_link }}" class="bg-transparent text-white border border-white px-4 py-3 rounded-md">
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+
+
+</div>
+
+
+{% schema %}
+  {
+    "name": "Example",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Backgound"
+      },
+      {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image"
+      },
+      {
+        "type": "header",
+        "content": "Hero content"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "New Arrivals"
+      },
+      {
+        "type": "select",
+        "id": "font_size",
+        "label": "Size",
+        "default": "text-5xl",
+        "options": [
+          {
+            "value": "text-3xl",
+            "label": "Small"
+          }, {
+            "value": "text-4xl",
+            "label": "Medium"
+          }, {
+            "value": "text-5xl",
+            "label": "Large"
+          }, {
+            "value": "text-6xl",
+            "label": "X-large"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "font_weight",
+        "label": "Weight",
+        "default": "font-semibold",
+        "options": [
+          {
+            "value": "font-light",
+            "label": "Light"
+          },
+          {
+            "value": "font-normal",
+            "label": "Normal"
+          },
+          {
+            "value": "font-medium",
+            "label": "Medium"
+          },
+          {
+            "value": "font-semibold",
+            "label": "Semi bold"
+          }, {
+            "value": "font-bold",
+            "label": "Bold"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "id": "button_label",
+        "label": "Button label",
+        "default": "Shop now!"
+      }, {
+        "type": "url",
+        "id": "button_link",
+        "label": "Link"
+      }
+
+    ]
+  }
+{% endschema %}

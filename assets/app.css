@@ -1,0 +1,40 @@
+.header {
+  display: grid;
+  grid-template-areas: "header-logo header-menu header-icons";
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
+.header .header__logo {
+  grid-area: header-logo;
+}
+
+.header .header__menu {
+  grid-area: header-menu;
+}
+
+.header .header__icons {
+  grid-area: header-icons;
+}
+
+@media (max-width: 768px) {
+  .header {
+    display: grid;
+    grid-template-areas: "header-menu header-logo header-icons";
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+}
+
+.page-width {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* collection filters  */
+.filter-group {
+  &[open]{
+    svg{
+      transform: rotate(90deg);
+    }
+  }
+}

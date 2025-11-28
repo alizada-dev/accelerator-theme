@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer Group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "subscribe": {
+          "type": "subscribe",
+          "settings": {
+            "heading": "Let's connect!",
+            "subtext": "<p>Stay up-to-date with new products and promotions when you sign up for our emails.</p>"
+          }
+        },
+        "link_list": {
+          "type": "link_list",
+          "settings": {
+            "heading": "About us",
+            "menu": "company"
+          }
+        },
+        "social_links": {
+          "type": "social_links",
+          "settings": {
+            "heading": "Heading",
+            "show_icons": true
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "heading": "Heading",
+            "subtext": "<p>Share store details, promotions, or brand content with your customers.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subscribe",
+        "link_list",
+        "social_links",
+        "text"
+      ],
+      "settings": {
+        "divider_line": true,
+        "show_image": true,
+        "footer-image": "shopify://shop_images/Certified_logo_new.webp",
+        "image-width": 300,
+        "copyright_text": "",
+        "payment_enable": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

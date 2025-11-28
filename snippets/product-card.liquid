@@ -1,0 +1,36 @@
+
+{% if card_product and card-product != empty %}
+  <a href="{{ card_product.url }}" class="card-wrapper group">
+    <div class="card">
+      {% if card_product.featured_media %}
+        {%- assign image_class = '' -%}
+        {% if card_product.media[1] and show_secondary_image %}
+          {%- assign image_class = image_class | append: 'group-hover:hidden' -%}
+        {% endif %}
+        <div class="card_image">
+          {{ card_product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', class: image_class }}
+          {% if card_product.media[1] and show_secondary_image %}
+            {{ card_product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', class: 'hidden group-hover:block' }}
+          {% endif %}
+        </div>
+        {%- else -%}
+        <div class="card_image">
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        </div>
+      {% endif %}
+
+      <div class="card__title px-2 pt-2 text-xs">
+        <a href="{{ card_product.url }}">{{ card_product.title }}</a>
+      </div>
+
+        <p>
+          <span class="sr-only">{{ 'accessibility.by' | t }}</span>
+          {% if show_vendor %}
+            <small>{{ card_product.vendor | escape }}</small>
+          {% endif %}
+        </p>
+        
+       {%- render 'price', product: card_product -%}
+    </div>
+  </a>
+{% endif %}

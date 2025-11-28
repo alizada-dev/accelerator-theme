@@ -1,0 +1,247 @@
+
+{%- if section.blocks.size > 0 -%}
+  <div class="announcement-bar
+    {{ section.settings.text_align }}
+    {{ section.settings.bg_color }}"
+    style="border-bottom: {{ section.settings.border_width }}px solid;"
+    >
+    {% for block in section.blocks %}
+      {%- case block.type -%}
+        {%- when 'announcement' -%}
+          <div class="announcement-item" {{ block.shopify_attributes }}>
+            {%- if block.settings.products_url != blank -%}
+              <a href="{{ block.settings.products_url }}"
+                  class="max-auto block
+                    {{ block.settings.font_size }}
+                    {{ block.settings.font_weight }}
+                    {{ block.settings.letter_spacing }}
+                    {{ block.settings.case }}
+                    pt-{{ block.settings.padding_top }}
+                    pb-{{ block.settings.padding_bottom }}
+                  ">
+                {{ block.settings.text }}
+              </a>
+            {%- else -%}
+              <p
+                class="
+                  mx-auto
+                  {{ block.settings.font_size }}
+                  {{ block.settings.font_weight }}
+                  {{ block.settings.letter_spacing }}
+                  {{ block.settings.case }}
+                  pt-{{ block.settings.padding_top }}
+                  pb-{{ block.settings.padding_bottom }}
+                "
+              >
+                {{ block.settings.text }}
+              </p>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+      {%- endcase -%}
+    {% endfor %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.announcement-bar.name",
+  "class": "section-announcement-bar",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Position",
+      "options": [
+        {
+          "value": "text-left",
+          "label": "Left"
+        },
+        {
+          "value": "text-center",
+          "label": "Center"
+        },
+        {
+          "value": "text-right",
+          "label": "Right"
+        }
+      ],
+      "default": "text-center"
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "label": "Divider thickness",
+      "unit": "px",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Background",
+      "options": [
+        {
+          "value": "bg-white",
+          "label": "White"
+        },
+        {
+          "value": "bg-gray-100",
+          "label": "Gray light"
+        },
+        {
+          "value": "bg-gray-800 text-white",
+          "label": "Gray dark"
+        }
+      ],
+      "default": "bg-white"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "announcement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Welcome to our store",
+          "label": "t:sections.announcement-bar.settings.text.label"
+        },
+        {
+          "type": "url",
+          "id": "products_url",
+          "label": "Paste a link or search"
+        },
+        {
+          "type": "header",
+          "content": "Typography"
+        },
+        {
+          "type": "select",
+          "id": "font_size",
+          "label": "Size",
+          "options": [
+            {
+              "value": "text-xs",
+              "label": "X-Small"
+            },
+            {
+              "value": "text-sm",
+              "label": "Small"
+            },
+            {
+              "value": "text-base",
+              "label": "Base"
+            },
+            {
+              "value": "text-lg",
+              "label": "Large"
+            },
+            {
+              "value": "text-xl",
+              "label": "X-Large"
+            }
+          ],
+          "default": "text-sm"
+        },
+        {
+          "type": "select",
+          "id": "font_weight",
+          "label": "Weight",
+          "options": [
+            {
+              "value": "font-light",
+              "label": "Light"
+            },
+            {
+              "value": "font-normal",
+              "label": "Normal"
+            },
+            {
+              "value": "font-bold",
+              "label": "Bold"
+            }
+          ],
+          "default": "font-normal"
+        },
+        {
+          "type": "select",
+          "id": "letter_spacing",
+          "label": "Letter spacing",
+          "options": [
+            {
+              "value": "tracking-tight",
+              "label": "Tight"
+            },
+            {
+              "value": "tracking-normal",
+              "label": "Normal"
+            },
+            {
+              "value": "tracking-wide",
+              "label": "Loose"
+            }
+          ],
+          "default": "tracking-normal"
+        },
+        {
+          "type": "select",
+          "id": "case",
+          "label": "Case",
+          "options": [
+            {
+              "value": "normal-case",
+              "label": "Default"
+            },
+            {
+              "value": "uppercase",
+              "label": "Uppercase"
+            }
+          ],
+          "default": "normal-case"
+        },
+        {
+          "type": "header",
+          "content": "Appearance"
+        },
+        {
+          "type": "header",
+          "content": "Paddings"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding top",
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "max": 12,
+          "min": 0,
+          "step": 1,
+          "default": 2
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [
+        {
+          "type": "announcement"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,114 @@
+{% comment %} {%- if predictive_search.performed -%}
+  <div id="predictive-search-results">
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <h3 id="predictive-search-products">
+        {{- 'templates.search.products' | t -}}
+      </h3>
+      <ul role="listbox" aria-labelledby="predictive-search-products">
+        {%- for product in predictive_search.resources.products -%}
+          <li role="option">
+            <a href="{{ product.url }}">
+              {%  unless product.featured_image.src == blank %}
+                {{ product | image_url: width: 50 | image_tag }}
+              {%  endunless %}
+              <span>{{ product.title }}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if predictive_search.resources.pages.size > 0 -%}
+    <h3 id="predictive-search-pages">
+      {{- 'templates.search.pages' | t -}}
+    </h3>
+      <ul role="listbox">
+        {%- for page in predictive_search.resources.pages -%}
+          <li role="option">
+            <a href="{{ page.url }}">
+              {{ page.title }}
+            </a>
+          </li>
+        {%- endfor - %}
+      </ul>
+    {%- endif  -%}
+    {%- if predictive_search.resources.articles.size > 0 -%}
+      <h3 id="predictive-search-articles">
+        {{- 'templates.search.articles' | t -}}
+      </h3>
+      <ul role="listbox">
+        {%- for article in predictive_search.resources.articles -%}
+          <li role="option">
+            <a href="{{ article.url }}">
+              {{ article.title }}
+            </a>
+          </li>
+       {%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <button>
+      {{ 'templates.search.search_for' | t: terms: predictive_search.terms }}
+    </button>
+  </div>
+{%- endif -%} {% endcomment %}
+
+
+
+{%- if predictive_search.performed -%}
+<div
+  id="predictive-search-results"
+  class="overflow-y-auto max-h-[60vh] mt-2">
+  {%- if predictive_search.resources.products.size > 0 -%}
+  <h3 id="predictive-search-products" class="text-left my-2">
+    {{- 'templates.search.products' | t -}}
+  </h3>
+  <ul role="listbox" aria-labelledby="predictive-search-products" class="grid grid-cols-4 gap-2 p-2">
+    {%- for product in predictive_search.resources.products -%}
+    <li role="option" class="flex items-center space-x-4">
+      <a href="{{ product.url }}">
+        {% unless product.featured_image.src == blank %}
+        {{ product | image_url: width: 900 | image_tag: loading: 'lazy' }}
+        {% endunless %}
+        <span class="text-sm">{{ product.title }}</span>
+        <span class="text-sm">{{ product.price |  money }}</span>
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+  {%- if predictive_search.resources.pages.size > 0 -%}
+  <h3 id="predictive-search-pages" class="text-left my-2">
+    {{- 'templates.search.pages' | t -}}
+  </h3>
+  <ul role="listbox" class="grid grid-cols-3 space-x-3">
+    {%- for page in predictive_search.resources.pages -%}
+    <li role="option" class="p-2 rounded-sm text-gray-700 text-sm border border-gray-300 hover:bg-gray-300">
+      <a href="{{ page.url }}">
+        {{ page.title }}
+      </a>
+    </li>
+    {%- endfor - %}
+  </ul>
+  {%- endif -%}
+
+  {%- if predictive_search.resources.articles.size > 0 -%}
+  <h3 id="predictive-search-articles" class="text-left my-2">
+    {{- 'templates.search.articles' | t -}}
+  </h3>
+  <ul role="listbox" class="grid grid-cols-3 space-x-3">
+    {%- for article in predictive_search.resources.articles -%}
+    <li role="option" class="p-2 rounded-sm text-gray-700 text-sm border border-gray-300 hover:bg-gray-300">
+      <a href="{{ article.url }}">
+        {{ article.title }}
+      </a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+
+  <div class="mt-6">
+    <button class="bg-transparent text-black border border-black px-4 py-3 rounded-md hover:bg-black hover:text-white transition duration-300 ease-in-out cursor-pointer">
+      {{ 'templates.search.search_for' | t: terms: predictive_search.terms }}
+    </button>
+  </div>
+</div>
+{%- endif -%}
